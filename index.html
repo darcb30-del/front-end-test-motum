@@ -1,13 +1,109 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>front-end-test-motum</title>
-  </head>
-  <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.js"></script>
-  </body>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador Pokémon - Prueba Motum</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 320px;
+        }
+        input[type="text"] {
+            width: 90%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #0d6efd;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        button:hover { background-color: #0b5ed7; }
+        .result-box {
+            margin-top: 20px;
+            text-align: left;
+        }
+        .ability-badge {
+            display: inline-block;
+            background-color: #e9ecef;
+            color: #495057;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin: 5px 5px 0 0;
+            font-size: 14px;
+            text-transform: capitalize;
+        }
+        .error { color: #dc3545; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h2>Buscador de habilidades</h2>
+        <input type="text" id="pokeInput" placeholder="Ej. pikachu, charmeleon...">
+        
+        <button onclick="buscarHabilidades()">Buscar Habilidades</button>
+        
+        <div id="resultado" class="result-box"></div>
+    </div>
+
+    <script>
+        async function buscarHabilidades() {
+            const inputName = document.getElementById('pokeInput').value.trim();
+            const resultadoDiv = document.getElementById('resultado');
+            
+            if (!inputName) {
+                resultadoDiv.innerHTML = '<span class="error">Por favor, ingresa un nombre.</span>';
+                return;
+            }
+
+            resultadoDiv.innerHTML = '<i>Buscando en la API...</i>';
+
+            try {
+                const response = await fetch(`http://localhost:8000/api/v1/pokemon/${inputName}/abilities`);
+                
+                if (!response.ok) {
+                    throw new Error('Pokémon no encontrado o error en el servidor.');
+                }
+
+                const data = await response.json();
+                
+                let htmlContent = `<strong>Pokémon:</strong> <span style="text-transform: capitalize;">${data.pokemon}</span><br><br>`;
+                htmlContent += `<strong>Habilidades:</strong><br>`;
+                
+                data.abilities.forEach(ability => {
+                    htmlContent += `<span class="ability-badge">${ability}</span>`;
+                });
+
+                resultadoDiv.innerHTML = htmlContent;
+
+            } catch (error) {
+                resultadoDiv.innerHTML = `<span class="error">${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
 </html>
