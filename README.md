@@ -1,5 +1,28 @@
-# Vue 3 + Vite
+# Pokemon Frontend
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Frontend desarrollado en HTML, CSS y JavaScript puro.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+## Requisitos
+
+Tener ejecutándose el backend Spring Boot del proyecto Pokemon API.
+
+Por defecto el backend corre en:
+
+http://localhost:8080
+
+## Ejecución
+
+1. Levantar el proyecto Spring Boot.
+2. Acceder desde el navegador a:
+
+http://localhost:8080
+
+La aplicación permitirá consultar un Pokémon y visualizar sus habilidades obtenidas desde la API REST desarrollada en Spring Boot.
+
+## Tecnologías
+
+- HTML5
+- CSS3
+- JavaScript
+- Spring Boot (backend)
+- PokeAPI
