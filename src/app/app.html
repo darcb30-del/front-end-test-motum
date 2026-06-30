@@ -1,0 +1,46 @@
+<main class="container">
+  <section class="card">
+    <h1>Buscador de habilidades Pokémon</h1>
+
+    <p>
+      Escribe el nombre de un Pokémon para consultar sus habilidades.
+    </p>
+
+    <form class="form" (ngSubmit)="buscarPokemon()">
+      <input
+        type="text"
+        name="pokemonName"
+        [(ngModel)]="pokemonName"
+        placeholder="Ejemplo: pikachu"
+      />
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Buscando...' : 'Buscar' }}
+      </button>
+    </form>
+
+    <p class="error" *ngIf="errorMessage">
+      {{ errorMessage }}
+    </p>
+
+    <section class="result" *ngIf="pokemonData">
+      <h2>
+        {{ pokemonData.pokemon | titlecase }} #{{ pokemonData.id }}
+      </h2>
+
+      <h3>Habilidades</h3>
+
+      <ul>
+        <li *ngFor="let ability of pokemonData.abilities">
+          <strong>{{ ability.name | titlecase }}</strong>
+
+          <span>Slot: {{ ability.slot }}</span>
+
+          <span>
+            Tipo: {{ ability.is_hidden ? 'Oculta' : 'Normal' }}
+          </span>
+        </li>
+      </ul>
+    </section>
+  </section>
+</main>

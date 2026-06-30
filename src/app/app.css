@@ -1,0 +1,108 @@
+.container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #2c3e50, #4ca1af);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.card {
+  background: white;
+  width: 100%;
+  max-width: 600px;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+  text-align: center;
+}
+
+h1 {
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+p {
+  color: #555;
+}
+
+.form {
+  display: flex;
+  gap: 10px;
+  margin-top: 25px;
+}
+
+input {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 10px;
+  font-size: 16px;
+}
+
+input:focus {
+  outline: none;
+  border-color: #4ca1af;
+}
+
+button {
+  padding: 12px 20px;
+  border: none;
+  background: #4ca1af;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:disabled {
+  opacity: .7;
+  cursor: not-allowed;
+}
+
+.error {
+  color: #c0392b;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+.result {
+  margin-top: 25px;
+  background: #f4f8f9;
+  padding: 20px;
+  border-radius: 14px;
+  text-align: left;
+}
+
+.result h2 {
+  color: #2c3e50;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  background: white;
+  margin-bottom: 12px;
+  padding: 14px;
+  border-radius: 10px;
+  border-left: 5px solid #4ca1af;
+  display: grid;
+  gap: 5px;
+}
+
+strong {
+  color: #2c3e50;
+}
+
+span {
+  color: #555;
+}
+
+@media (max-width: 600px) {
+  .form {
+    flex-direction: column;
+  }
+}
